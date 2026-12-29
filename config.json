@@ -5,8 +5,8 @@
   "action_type": "node",
   "upstream": {
     "repository": "cypress-io/github-action",
-    "synced_tag": "v7.4.1",
-    "synced_commit": "fa4a118725a8f001170d49631ea89e5d66fee626",
+    "synced_tag": "v7.4.12",
+    "synced_commit": "ff1bfba8c015f37c569bbd298653c288a1914cb6",
     "archived": false
   },
   "build": {

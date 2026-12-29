@@ -12,8 +12,8 @@
   },
   "private": true,
   "devDependencies": {
-    "cypress": "15.18.0",
-    "serve": "^14.2.6"
+    "cypress": "16.7.0",
+    "serve": "^14.2.8"
   },
   "allowScripts": {
     "cypress": true

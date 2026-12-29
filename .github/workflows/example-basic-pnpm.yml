@@ -15,8 +15,13 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-24.04
-          - windows-2025
+          - ubuntu-26.04
+          # The action is not compatible with Windows used with pnpm due to
+          # side effects and compatibility issues
+          # introduced with hardening in npm@11.21.2 and npm @12.2.2
+          # npm is bundled with Node.js
+          # See https://github.com/cypress-io/github-action/issues/1983
+          # - windows-2025 # disabled
           - macos-26
     runs-on: ${{ matrix.os }}
     steps:
@@ -32,7 +37,10 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
         with:
-          version: 11
+          version: 12
+
+      - name: Check pnpm version
+        run: pnpm --version
 
         # See https://github.com/actions/setup-node
       - name: Install Node.js

@@ -22,15 +22,12 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-22.04
-          - ubuntu-22.04-arm
           - ubuntu-24.04
           - ubuntu-24.04-arm
           - ubuntu-26.04
           - windows-2025
           - windows-11-arm
           - macos-26
-          - macos-26-intel
     runs-on: ${{ matrix.os }}
     steps:
       - name: Harden the runner (Audit all outbound calls)
@@ -47,6 +44,7 @@ jobs:
         # because we are running these examples in a monorepo
         with:
           working-directory: examples/basic
+          browser: ${{ contains(matrix.os, 'ubuntu') && contains(matrix.os, '-arm') && 'firefox' || '' }}
           # just for full picture after installing Cypress
           # print information about detected browsers, etc
           # see https://on.cypress.io/command-line#cypress-info
@@ -58,15 +56,12 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-22.04
-          - ubuntu-22.04-arm
           - ubuntu-24.04
           - ubuntu-24.04-arm
           - ubuntu-26.04
           - windows-2025
           - windows-11-arm
           - macos-26
-          - macos-26-intel
     runs-on: ${{ matrix.os }}
     steps:
       - name: Harden the runner (Audit all outbound calls)
@@ -88,4 +83,5 @@ jobs:
         with:
           package-manager-cache: false
           working-directory: examples/basic
+          browser: ${{ contains(matrix.os, 'ubuntu') && contains(matrix.os, '-arm') && 'firefox' || '' }}
           build: npx cypress info
