@@ -45,6 +45,7 @@
     "@actions/io": "2.0.0",
     "@octokit/core": "7.0.6",
     "argument-vector": "1.0.2",
+    "axios": "^1.23.0",
     "debug": "4.4.3",
     "find-yarn-workspace-root": "2.0.0",
     "got": "16.0.0",
