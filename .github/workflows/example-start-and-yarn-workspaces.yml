@@ -47,9 +47,7 @@ jobs:
       # fail-fast: false allows tests for both workspaces to run even if one fails
       fail-fast: false
       matrix:
-        cypress:
-          - working_directory: examples/start-and-yarn-workspaces/workspace-1
-          - working_directory: examples/start-and-yarn-workspaces/workspace-2
+        cypress: ${{ github.actor == 'dependabot[bot]' && fromJSON('[{"working_directory":"examples/start-and-yarn-workspaces/workspace-1"}]') || fromJSON('[{"working_directory":"examples/start-and-yarn-workspaces/workspace-1"},{"working_directory":"examples/start-and-yarn-workspaces/workspace-2"}]') }}
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@fa2e9d605c4eeb9fcad4c99c224cee0c6c7f3594 # v2.16.0

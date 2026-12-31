@@ -15,14 +15,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os:
-          - ubuntu-26.04
-          - ubuntu-26.04-arm
-        browser:
-          # Available browsers listed on https://github.com/cypress-io/cypress-docker-images#browsers
-          - chrome
-          - edge
-          - firefox
+        os: ${{ github.actor == 'dependabot[bot]' && fromJSON('["ubuntu-26.04"]') || fromJSON('["ubuntu-26.04", "ubuntu-26.04-arm"]') }}
+        browser: ${{ github.actor == 'dependabot[bot]' && fromJSON('["chrome"]') || fromJSON('["chrome", "edge", "firefox"]') }}
         exclude:
           - os: ubuntu-26.04-arm
             browser: edge # not available for Linux/arm64

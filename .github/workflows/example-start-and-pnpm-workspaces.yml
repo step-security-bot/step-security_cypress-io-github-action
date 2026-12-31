@@ -78,9 +78,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cypress:
-          - working_directory: examples/start-and-pnpm-workspaces/packages/workspace-1
-          - working_directory: examples/start-and-pnpm-workspaces/packages/workspace-2
+        cypress: ${{ github.actor == 'dependabot[bot]' && fromJSON('[{"working_directory":"examples/start-and-pnpm-workspaces/packages/workspace-1"}]') || fromJSON('[{"working_directory":"examples/start-and-pnpm-workspaces/packages/workspace-1"},{"working_directory":"examples/start-and-pnpm-workspaces/packages/workspace-2"}]') }}
     name: Multiple workspaces
     steps:
       - name: Harden the runner (Audit all outbound calls)

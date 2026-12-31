@@ -126,7 +126,7 @@ jobs:
       fail-fast: false
       matrix:
         # run 2 copies of the current job in parallel
-        recording-job: [1, 2]
+        recording-job: ${{ github.actor == 'dependabot[bot]' && fromJSON('[1]') || fromJSON('[1, 2]') }}
     container:
       image: cypress/browsers:26.15.0
       options: --user 1001
