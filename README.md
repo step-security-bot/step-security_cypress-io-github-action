@@ -364,14 +364,14 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Cypress run with expose
-        uses: cypress-io/github-action@v7
+        uses: step-security/cypress-io-github-action@v7
         with:
           expose: host=api.dev.local,port=4222
 ```
 
 For more information, see [Cypress.expose()](https://docs.cypress.io/api/cypress-api/expose) in the Cypress documentation.
 
-[![Expose example](https://github.com/cypress-io/github-action/actions/workflows/example-expose.yml/badge.svg)](.github/workflows/example-expose.yml)
+[![Expose example](https://github.com/step-security/cypress-io-github-action/actions/workflows/example-expose.yml/badge.svg)](.github/workflows/example-expose.yml)
 
 ### Specs
 
@@ -851,7 +851,7 @@ Avoid using parallel jobs with GitHub-hosted macOS or Windows runner images,
 since there is currently no workaround for the deployment mismatch issue.
 On macOS the problem can also occur when there is an upgrade to the macOS version.
 
-[![recording example](https://github.com/cypress-io/github-action/actions/workflows/example-recording.yml/badge.svg)](.github/workflows/example-recording.yml)
+[![recording example](https://github.com/step-security/cypress-io-github-action/actions/workflows/example-recording.yml/badge.svg)](.github/workflows/example-recording.yml)
 
 ### Component and E2E Testing
 
@@ -1414,7 +1414,7 @@ jobs:
 ```
 
 This example covers the [`.yarnrc.yml`](https://v4.yarnpkg.com/configuration/yarnrc#nodeLinker) configuration `nodeLinker: node-modules` which Yarn uses by default for projects updated from Yarn Classic. For `nodeLinker: pnp` see [Yarn Plug'n'Play](#yarn-plugnplay) below.
-(Note that `github-action` is not compatible with the `nodeLinker: pnpm` setting.)
+(Note that `step-security/cypress-io-github-action` is not compatible with the `nodeLinker: pnpm` setting.)
 
 ### Yarn Plug'n'Play
 
@@ -1441,7 +1441,7 @@ jobs:
 
 This example covers the [`.yarnrc.yml`](https://v4.yarnpkg.com/configuration/yarnrc#nodeLinker) configuration when `nodeLinker` is undefined or set to `nodeLinker: pnp` corresponding to Yarn Plug'n'Play. Yarn uses this by default for projects newly created with Yarn Modern.
 
-[![Yarn Plug'n'Play example](https://github.com/cypress-io/github-action/actions/workflows/example-yarn-modern-pnp.yml/badge.svg)](https://github.com/cypress-io/github-action/actions/workflows/example-yarn-modern-pnp.yml)
+[![Yarn Plug'n'Play example](https://github.com/step-security/cypress-io-github-action/actions/workflows/example-yarn-modern-pnp.yml/badge.svg)](.github/workflows/example-yarn-modern-pnp.yml)
 
 **Caution**: using the action parameter `command` causes multiple other parameters to be ignored. [See
 `command` section for more information.](#custom-test-command)
@@ -1869,7 +1869,7 @@ pinging url https://example.cypress.io for 30 seconds
 ### Manual trigger
 
 Each of the `example-*` workflows in
-the [.github/workflows](https://github.com/step-security/cypress-io-github-action/tree/master/.github/workflows)
+the [.github/workflows](.github/workflows)
 directory is configured to trigger on a `workflow_dispatch` event. This allows any of these workflows to be run
 manually.
 
@@ -1991,7 +1991,7 @@ jobs:
 
 ### Job summary title
 
-By default, the action produces a job summary in the GitHub Actions log for each workflow step where `github-action` is
+By default, the action produces a job summary in the GitHub Actions log for each workflow step where `step-security/cypress-io-github-action` is
 used. Each job summary shows a Passing / Failing status, the test counts for Passed, Failed, Pending & Skipped, followed
 by the Duration of the run. The job summaries are grouped by job.
 
@@ -2057,26 +2057,18 @@ and is generally aligned with [Node.js's release schedule](https://github.com/no
 
 ### Usage
 
-`github-action` command-type options such as [`install-command`](#custom-install-command), [`build`](#build-app), [`start`](#start-server) and [`command`](#custom-test-command) are executed with the runner's version of Node.js. You can use GitHub's [actions/setup-node](https://github.com/actions/setup-node) to install an explicit Node.js version into the runner.
+`step-security/cypress-io-github-action` command-type options such as [`install-command`](#custom-install-command), [`build`](#build-app), [`start`](#start-server) and [`command`](#custom-test-command) are executed with the runner's version of Node.js. You can use GitHub's [actions/setup-node](https://github.com/actions/setup-node) to install an explicit Node.js version into the runner.
 
-[![Node versions example](https://github.com/cypress-io/github-action/actions/workflows/example-node-versions.yml/badge.svg)](.github/workflows/example-node-versions.yml)
+[![Node versions example](https://github.com/step-security/cypress-io-github-action/actions/workflows/example-node-versions.yml/badge.svg)](.github/workflows/example-node-versions.yml)
 
-Cypress itself runs with a fixed Node.js version specified by the [runs.using](https://docs.github.com/en/actions/creating-actions/metadata-syntax-for-github-actions#runs-for-javascript-actions) parameter of [action.yml](action.yml). `github-action@v7` uses `node24`.
-
-## Changelog
-
-View the [CHANGELOG](./CHANGELOG.md) document for an overview of version changes.
+Cypress itself runs with a fixed Node.js version specified by the [runs.using](https://docs.github.com/en/actions/creating-actions/metadata-syntax-for-github-actions#runs-for-javascript-actions) parameter of [action.yml](action.yml). `step-security/cypress-io-github-action@v7` uses `node24`.
 
 ## Compatibility
 
-- `github-action@v7` is the current recommended version, uses `node24` and is compatible with Cypress `10` and above.
-- `github-action` versions `v1` to `v6` are unsupported: they rely on Node.js `12`, `16` or `20` in End-of-life status.
+- `step-security/cypress-io-github-action@v7` is the current recommended version, uses `node24` and is compatible with Cypress `10` and above.
+- `step-security/cypress-io-github-action` versions `v1` to `v6` are unsupported: they rely on Node.js `12`, `16` or `20` in End-of-life status.
 
 Cypress lists browser compatibility information under [System Requirements](https://docs.cypress.io/app/get-started/install-cypress#Browsers).
-
-## Contributing
-
-Please see our [Contributing Guideline](./CONTRIBUTING.md) which explains how to contribute fixes or features to the repo and how to test.
 
 ## License
 
