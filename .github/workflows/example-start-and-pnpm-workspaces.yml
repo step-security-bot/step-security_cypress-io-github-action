@@ -23,7 +23,7 @@ jobs:
     # installs all dependencies,
     # then runs Cypress tests in the single workspace
     # of the subfolder "packages/workspace-1".
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: Single workspace
     steps:
       - name: Harden the runner (Audit all outbound calls)
@@ -36,9 +36,9 @@ jobs:
 
         # See https://github.com/pnpm/action-setup
       - name: Install pnpm
-        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
         with:
-          version: 11
+          version: 12
 
         # See https://github.com/actions/setup-node
       - name: Install Node.js
@@ -74,13 +74,11 @@ jobs:
     # This job installs pnpm,
     # installs all dependencies,
     # then runs Cypress tests in each of the workspaces.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
-        cypress:
-          - working_directory: examples/start-and-pnpm-workspaces/packages/workspace-1
-          - working_directory: examples/start-and-pnpm-workspaces/packages/workspace-2
+        cypress: ${{ github.actor == 'dependabot[bot]' && fromJSON('[{"working_directory":"examples/start-and-pnpm-workspaces/packages/workspace-1"}]') || fromJSON('[{"working_directory":"examples/start-and-pnpm-workspaces/packages/workspace-1"},{"working_directory":"examples/start-and-pnpm-workspaces/packages/workspace-2"}]') }}
     name: Multiple workspaces
     steps:
       - name: Harden the runner (Audit all outbound calls)
@@ -92,9 +90,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Install pnpm
-        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
         with:
-          version: 10
+          version: 12
 
       - name: Install Node.js
         uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0

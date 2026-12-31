@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   yarn-modern:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@fa2e9d605c4eeb9fcad4c99c224cee0c6c7f3594 # v2.16.0
@@ -20,7 +20,7 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Enable Corepack # see https://yarnpkg.com/getting-started/install
+      - name: Enable Corepack # see https://v4.yarnpkg.com/getting-started/install
         run: |
           npm install -g corepack
           corepack enable yarn
@@ -38,5 +38,5 @@ jobs:
         uses: ./ # if copying, replace with step-security/cypress-io-github-action@v7
         with:
           working-directory: examples/yarn-modern
-          # https://yarnpkg.com/cli/install
+          # https://v4.yarnpkg.com/cli/install
           install-command: yarn install

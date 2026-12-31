@@ -5,6 +5,7 @@ const exec = require('@actions/exec')
 const io = require('@actions/io')
 const { Octokit } = require('@octokit/core')
 const hasha = require('hasha')
+const axios = require('axios')
 const fs = require('fs')
 const os = require('os')
 const path = require('path')
@@ -14,7 +15,6 @@ const findYarnWorkspaceRoot = require('find-yarn-workspace-root')
 const debug = require('debug')(
   '@step-security/cypress-io-github-action'
 )
-const got = require('got')
 const { ping } = require('./src/ping')
 const { SUMMARY_ENV_VAR } = require('@actions/core/lib/summary')
 
@@ -49,12 +49,13 @@ const validateSubscription = async () => {
   if (serverUrl !== 'https://github.com') body.ghes_server = serverUrl
 
   try {
-    await got.post(
+    await axios.post(
       `https://agent.api.stepsecurity.io/v1/github/${process.env.GITHUB_REPOSITORY}/actions/maintained-actions-subscription`,
-      { json: body, timeout: { request: 3000 } }
+      body,
+      { timeout: 3000 }
     )
   } catch (error) {
-    if (error.response?.statusCode === 403) {
+    if (axios.isAxiosError(error) && error.response?.status === 403) {
       core.error(
         '\u001B[1;31mThis action requires a StepSecurity subscription for private repositories.\u001B[0m'
       )

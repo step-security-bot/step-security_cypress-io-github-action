@@ -5,8 +5,8 @@ if ! command -v corepack &> /dev/null
 then
     echo **corepack is required and not installed**
     echo Refer to Yarn Modern installation instructions
-    echo https://yarnpkg.com/getting-started/install
-    echo https://yarnpkg.com/corepack
+    echo https://v4.yarnpkg.com/getting-started/install
+    echo https://v4.yarnpkg.com/corepack
     echo
 exit 1 # failure
 else
@@ -25,7 +25,7 @@ cd examples
 # Yarn 1 Classic section
 # No corepack
 corepack disable yarn
-npm install yarn@1 -g
+npm install yarn@1 --global --allow-scripts=yarn
 echo yarn version $(yarn --version) is installed
 
 # examples/start-and-yarn-workspaces (yarn)
@@ -81,7 +81,7 @@ cd ..
 echo
 corepack disable yarn
 echo corepack is now disabled for Yarn
-npm install yarn@1 -g
+npm install yarn@1 --global --allow-scripts=yarn
 echo yarn version $(yarn --version) is installed
 echo
 # End of Yarn 4 Modern section

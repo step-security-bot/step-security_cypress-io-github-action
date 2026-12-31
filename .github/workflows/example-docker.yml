@@ -11,15 +11,18 @@ permissions:
 
 jobs:
   docker-browsers:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        browser: [chrome, edge, firefox]
+        os: ${{ github.actor == 'dependabot[bot]' && fromJSON('["ubuntu-26.04"]') || fromJSON('["ubuntu-26.04", "ubuntu-26.04-arm"]') }}
+        browser: ${{ github.actor == 'dependabot[bot]' && fromJSON('["chrome"]') || fromJSON('["chrome", "edge", "firefox"]') }}
+        exclude:
+          - os: ubuntu-26.04-arm
+            browser: edge # not available for Linux/arm64
     # Cypress Docker image documentation on https://github.com/cypress-io/cypress-docker-images
-    # Available cypress/browsers tags listed on https://hub.docker.com/r/cypress/browsers/tags
     container:
-      image: cypress/browsers:24.16.0
+      image: cypress/browsers:26.15.0
       options: --user 1001
     steps:
       - name: Checkout
