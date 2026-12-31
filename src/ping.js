@@ -1,11 +1,6 @@
-<<<<<<< d74001489a4e37441d75fa6e7d682c0e380c703d
-const got = require('got')
 const debug = require('debug')(
   '@step-security/cypress-io-github-action'
 )
-=======
-const debug = require('debug')('@cypress/github-action')
->>>>>>> 357630069f8e41db6274bf1af352fe300034b12f
 
 /**
  * A small utility for checking when an URL responds, kind of

@@ -14,7 +14,6 @@ const findYarnWorkspaceRoot = require('find-yarn-workspace-root')
 const debug = require('debug')(
   '@step-security/cypress-io-github-action'
 )
-const got = require('got')
 const { ping } = require('./src/ping')
 const { SUMMARY_ENV_VAR } = require('@actions/core/lib/summary')
 
@@ -49,6 +48,8 @@ const validateSubscription = async () => {
   if (serverUrl !== 'https://github.com') body.ghes_server = serverUrl
 
   try {
+    // got@16 is ESM-only; dynamic import works from CommonJS
+    const { default: got } = await import('got')
     await got.post(
       `https://agent.api.stepsecurity.io/v1/github/${process.env.GITHUB_REPOSITORY}/actions/maintained-actions-subscription`,
       { json: body, timeout: { request: 3000 } }

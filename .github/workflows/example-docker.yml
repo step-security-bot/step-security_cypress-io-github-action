@@ -15,7 +15,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chrome, edge, firefox]
+        os:
+          - ubuntu-26.04
+          - ubuntu-26.04-arm
+        browser:
+          # Available browsers listed on https://github.com/cypress-io/cypress-docker-images#browsers
+          - chrome
+          - edge
+          - firefox
+        exclude:
+          - os: ubuntu-26.04-arm
+            browser: edge # not available for Linux/arm64
     # Cypress Docker image documentation on https://github.com/cypress-io/cypress-docker-images
     container:
       image: cypress/browsers:26.15.0
